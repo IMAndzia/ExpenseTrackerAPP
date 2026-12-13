@@ -1,0 +1,56 @@
+Adding SQL Database to our App to track and maintain live data.
+
+Goals: 
+Add Expenses
+Delete Expenses
+Save data in a Database
+
+--------------------------------------------------------------
+Intro to SQL 
+Working with SQLite with QtSql in PyQt
+SQL -> Structured Query Language
+Used to manage data stored in relational databases
+relational Databases store structured data in tables
+--------------------------------------------------------------
+Basic Syntax
+SELECT - Column you want to look at
+FROM - Table where the data lives
+WHERE - A specific condition is True
+---------------------------------------------------------------
+QtSql Class Methods
+
+.addDatabase() -> Establishing a Connection to a SQLite Database
+.setDatabaseName() -> Set the name of the new Database
+open() -> Python open method to open the Database
+
+-----------------------------------------------------------------
+SQL Query: a request or command you send to database to read, filter, group, or modify data.
+
+------------------------------------------------------------------
+Working with SQLite to Add and Delete Expenses
+
+Load Expense Table: 
+1. Clear the current Table -> .setRowCount()
+2. Create a query to SELECT everything FROM our table - QSqlQuery
+3. Create a Loop to run as long as there are more rows in the table -> .next()
+4. Retrieve the value from each Column in the table -> .value(#)
+5. Insert the collected data from #4 into a new row -> .insertRow(#)
+6. Increase row counter
+
+
+Add New Expense:
+1. Gather the information entered in the input boxes
+2. Insert the expense into the database
+3. Clear the input fields for next expense
+3. Load in the updates database
+------------------------------------------------------------------------
+Adding the Final Touches to the App
+
+Deleting an Expense
+
+1. Get the row we click from our table -> .currentRow()
+2. Check to ensure we did indeed choose a row
+3. Create a variable that gets the ID of the selected row
+4. Create a Question Pop-Up asking to delete, Yes or No -> .question()
+5. if yes, prepare query - DELETE FROM table WHERE if equals the value
+6. Load new table with the updated database 
